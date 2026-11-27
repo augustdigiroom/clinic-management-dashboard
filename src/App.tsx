@@ -18,6 +18,7 @@ import { useApiMode } from './api/useApiMode'
 import { doctorsApi } from './api/doctors.api'
 import { patientsApi } from './api/patients.api'
 import { appointmentsApi } from './api/appointments.api'
+import DoctorsPage from './DoctorsPage'
 import type { Appointment } from './api/models'
 import './App.css'
 
@@ -182,7 +183,7 @@ function App() {
         <Typography variant="h6" sx={{ fontWeight: 700 }} className="page-title">{pageTitle(location.pathname)}</Typography>
         <Box className="topbar-actions"><Box className={`connection-state ${connection}`}><span className="connection-dot" /><span className="connection-label">{connection === 'checking' ? 'Connecting' : connection === 'connected' ? 'API connected' : 'API unavailable'}</span></Box><FormControl size="small" className="mode-select"><Select value={mode} onChange={handleModeChange} inputProps={{ 'aria-label': 'API mode' }}><MenuItem value="portfolio">Portfolio</MenuItem><MenuItem value="demo">Demo</MenuItem></Select></FormControl><Avatar className="user-avatar">A</Avatar></Box>
       </Toolbar></AppBar>
-      <Container maxWidth={false} className="page-content"><Routes><Route path="/" element={<Dashboard />} /><Route path="/patients" element={<PlaceholderPage title="Patients" />} /><Route path="/doctors" element={<PlaceholderPage title="Doctors" />} /><Route path="/appointments" element={<PlaceholderPage title="Appointments" />} /><Route path="*" element={<PlaceholderPage title="Page not found" />} /></Routes></Container>
+      <Container maxWidth={false} className="page-content"><Routes><Route path="/" element={<Dashboard />} /><Route path="/patients" element={<PlaceholderPage title="Patients" />} /><Route path="/doctors" element={<DoctorsPage />} /><Route path="/appointments" element={<PlaceholderPage title="Appointments" />} /><Route path="*" element={<PlaceholderPage title="Page not found" />} /></Routes></Container>
     </Box>
     <Snackbar open={notice} autoHideDuration={2400} onClose={() => setNotice(false)} message={`Switched to ${mode === 'portfolio' ? 'Portfolio' : 'Demo'} mode`} />
   </Box>

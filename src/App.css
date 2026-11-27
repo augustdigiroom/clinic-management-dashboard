@@ -62,6 +62,24 @@
 .placeholder-panel h5 { color: #18334a; }
 .placeholder-icon { display: grid; place-items: center; width: 58px; height: 58px; margin-bottom: 4px; border-radius: 16px; color: #0b9186; background: #e7f7f4; }
 .placeholder-icon svg { font-size: 28px; }
+.doctors-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.doctors-heading > div:first-child > .MuiTypography-body1 { margin-top: 4px; }
+.doctors-heading .MuiButton-root { border-radius: 9px; text-transform: none; }
+.doctor-add-button { background: #087f7d !important; }
+.doctor-add-button:hover { background: #066d6b !important; }
+.doctors-panel { overflow: hidden; border: 1px solid #e9eef2; border-radius: 13px !important; background: #fff; }
+.doctors-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 24px 18px; }
+.doctors-toolbar h6 { color: #18334a; font-size: 16px; }
+.doctors-toolbar .MuiTypography-body2 { margin-top: 3px; }
+.doctor-search { width: min(100%, 270px); }
+.doctor-search .MuiOutlinedInput-root { border-radius: 9px; }
+.doctors-panel .MuiTableCell-head { padding: 12px 18px; color: #81909d; background: #f9fbfc; font-size: 10px; font-weight: 700; letter-spacing: .65px; text-transform: uppercase; white-space: nowrap; }
+.doctors-panel .MuiTableCell-body { padding: 14px 18px; color: #5a6e7e; font-size: 13px; }
+.doctors-panel .MuiTableRow-root:last-child .MuiTableCell-body { border-bottom: 0; }
+.doctor-actions { white-space: nowrap; }
+.doctor-state { display: flex; min-height: 210px; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center; }
+.doctor-state .MuiAlert-root { max-width: 680px; text-align: left; }
+.doctors-panel .MuiTablePagination-root { border-top: 1px solid #edf1f4; }
 
 @media (max-width: 1050px) {
   .page-content { padding: 27px 24px 40px !important; }
@@ -86,6 +104,12 @@
   .welcome-row h5 { font-size: 21px; }
   .welcome-row .MuiButton-root { min-width: 0; padding: 6px 10px; }
   .panel-heading { padding: 19px 17px 14px; }
+  .doctors-heading { align-items: flex-start; flex-direction: column; }
+  .doctors-heading > div:last-child { width: 100%; justify-content: flex-end; }
+  .doctors-toolbar { align-items: flex-start; flex-direction: column; padding: 19px 17px 14px; }
+  .doctor-search { width: 100%; }
+  .doctors-panel .MuiTableContainer-root { overflow-x: auto; }
+  .doctors-panel table { min-width: 540px; }
   .appointments-panel .MuiTableCell-head, .appointments-panel .MuiTableCell-body { padding: 12px 13px; }
   .mobile-drawer .MuiDrawer-paper { border: 0; }
 }
