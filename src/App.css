@@ -80,6 +80,16 @@
 .doctor-state { display: flex; min-height: 210px; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center; }
 .doctor-state .MuiAlert-root { max-width: 680px; text-align: left; }
 .doctors-panel .MuiTablePagination-root { border-top: 1px solid #edf1f4; }
+.patients-panel .MuiTableCell-head { padding: 12px 15px; color: #81909d; background: #f9fbfc; font-size: 10px; font-weight: 700; letter-spacing: .55px; text-transform: uppercase; white-space: nowrap; }
+.patients-panel .MuiTableCell-body { padding: 14px 15px; color: #5a6e7e; font-size: 12px; }
+.patients-panel .MuiTablePagination-root { border-top: 1px solid #edf1f4; }
+.appointments-management-panel .MuiTableCell-head { padding: 12px 15px; color: #81909d; background: #f9fbfc; font-size: 10px; font-weight: 700; letter-spacing: .55px; text-transform: uppercase; white-space: nowrap; }
+.appointments-management-panel .MuiTableCell-body { padding: 14px 15px; color: #5a6e7e; font-size: 12px; }
+.appointments-management-panel .MuiTablePagination-root { border-top: 1px solid #edf1f4; }
+.appointment-status { display: inline-block; max-width: 180px; padding: 4px 9px; overflow: hidden; border-radius: 20px; color: #667b8a; background: #f0f3f5; font-size: 11px; text-overflow: ellipsis; text-transform: capitalize; white-space: nowrap; }
+.appointment-status.status-completed, .appointment-status.status-confirmed { color: #167b5e; background: #e7f6ef; }
+.appointment-status.status-pending { color: #9b7024; background: #fff4dd; }
+.appointment-status.status-cancelled, .appointment-status.status-canceled { color: #b24a4a; background: #fff0ef; }
 
 @media (max-width: 1050px) {
   .page-content { padding: 27px 24px 40px !important; }
@@ -110,6 +120,10 @@
   .doctor-search { width: 100%; }
   .doctors-panel .MuiTableContainer-root { overflow-x: auto; }
   .doctors-panel table { min-width: 540px; }
+  .patients-panel .MuiTableContainer-root { overflow-x: auto; }
+  .patients-panel table { min-width: 1040px; }
+  .appointments-management-panel .MuiTableContainer-root { overflow-x: auto; }
+  .appointments-management-panel table { min-width: 1040px; }
   .appointments-panel .MuiTableCell-head, .appointments-panel .MuiTableCell-body { padding: 12px 13px; }
   .mobile-drawer .MuiDrawer-paper { border: 0; }
 }

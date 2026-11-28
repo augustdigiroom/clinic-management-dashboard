@@ -28,7 +28,7 @@ export interface Appointment {
 export interface AppointmentCreateRequest {
   patient_id: number
   doctor_id: number | null
-  date: string
+  appointment_date: string
   reason: string
   status: string
 }
