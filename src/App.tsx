@@ -19,9 +19,11 @@ import { useApiMode } from './api/useApiMode'
 import { doctorsApi } from './api/doctors.api'
 import { patientsApi } from './api/patients.api'
 import { appointmentsApi } from './api/appointments.api'
+import { appointmentSchedulingData } from './api/appointmentSchedulingData'
 import DoctorsPage from './DoctorsPage'
 import PatientsPage from './PatientsPage'
 import AppointmentsPage from './AppointmentsPage'
+import AppointmentStatusChip from './AppointmentStatusChip'
 import type { Appointment, Doctor, PaginatedApiResponse, Patient } from './api/models'
 import StartupLoadingScreen from './StartupLoadingScreen'
 import './App.css'
@@ -96,7 +98,7 @@ async function loadStartupDashboard(
   }
   const doctorRequest = cache.doctorPage
     ? Promise.resolve(cache.doctorPage)
-    : doctorsApi(client).list({ query: { page: 1, limit: 10 }, signal }).then((result) => {
+    : appointmentSchedulingData(client).loadDoctorPage(1, signal).then((result) => {
       cache.doctorPage = result
       cache.doctors = [...result.data]
       reportConnected('Doctors')
@@ -104,7 +106,7 @@ async function loadStartupDashboard(
     }).catch((error: unknown) => { throw new StartupLoadError('Doctors', errorMessageForStartup(error)) })
   const patientRequest = cache.patientPage
     ? Promise.resolve(cache.patientPage)
-    : patientsApi(client).list({ query: { page: 1, limit: 10 }, signal }).then((result) => {
+    : appointmentSchedulingData(client).loadPatientPage(1, signal).then((result) => {
       cache.patientPage = result
       cache.patients = [...result.data]
       reportConnected('Patients')
@@ -112,7 +114,7 @@ async function loadStartupDashboard(
     }).catch((error: unknown) => { throw new StartupLoadError('Patients', errorMessageForStartup(error)) })
   const appointmentRequest = cache.appointmentPage
     ? Promise.resolve(cache.appointmentPage)
-    : appointmentsApi(client).list({ query: { page: 1, limit: 10 }, signal }).then((result) => {
+    : appointmentSchedulingData(client).loadAppointmentPage(1, signal).then((result) => {
       cache.appointmentPage = result
       reportConnected('Appointments')
       return result
@@ -134,7 +136,7 @@ async function loadStartupDashboard(
   try {
     while (cache.nextPatientPage <= patientPage.pagination.totalPages &&
       ![...patientIds].every((id) => cache.patients.some((patient) => patient.id === id))) {
-      const result = await patientsApi(client).list({ query: { page: cache.nextPatientPage, limit: patientPage.pagination.limit }, signal })
+      const result = await appointmentSchedulingData(client).loadPatientPage(cache.nextPatientPage, signal)
       cache.patients.push(...result.data)
       cache.nextPatientPage += 1
     }
@@ -145,7 +147,7 @@ async function loadStartupDashboard(
   try {
     while (cache.nextDoctorPage <= doctorPage.pagination.totalPages &&
       ![...doctorIds].every((id) => cache.doctors.some((doctor) => doctor.id === id))) {
-      const result = await doctorsApi(client).list({ query: { page: cache.nextDoctorPage, limit: doctorPage.pagination.limit }, signal })
+      const result = await appointmentSchedulingData(client).loadDoctorPage(cache.nextDoctorPage, signal)
       cache.doctors.push(...result.data)
       cache.nextDoctorPage += 1
     }
@@ -307,7 +309,7 @@ function Dashboard({ initialData }: { initialData: DashboardData | null }) {
         : error ? <Box className="table-state"><Typography color="text.secondary">Appointments are unavailable until the connection is restored.</Typography></Box>
           : recent.length === 0 ? <Box className="table-state"><EventAvailableRoundedIcon color="disabled" /><Typography color="text.secondary">No appointments to show yet.</Typography></Box>
             : <TableContainer><Table aria-label="Recent appointments"><TableHead><TableRow><TableCell>Patient</TableCell><TableCell>Doctor</TableCell><TableCell>Date &amp; time</TableCell><TableCell>Reason</TableCell><TableCell>Status</TableCell></TableRow></TableHead><TableBody>{recent.map((appointment) => <TableRow key={appointment.id}>
-              <TableCell><Typography sx={{ fontWeight: 600 }}>{patientsById.has(appointment.patient_id) ? `${patientsById.get(appointment.patient_id)!.first_name} ${patientsById.get(appointment.patient_id)!.last_name}` : `Unknown patient (#${appointment.patient_id})`}</Typography></TableCell><TableCell>{appointment.doctor_id === null ? 'Unassigned' : doctorsById.has(appointment.doctor_id) ? `${doctorsById.get(appointment.doctor_id)!.first_name} ${doctorsById.get(appointment.doctor_id)!.last_name}` : `Unknown doctor (#${appointment.doctor_id})`}</TableCell><TableCell>{formatDate(appointment.appointment_date)}</TableCell><TableCell className="reason-cell">{appointment.reason || '—'}</TableCell><TableCell><Chip label={appointment.status || 'Unknown'} size="small" className={`status-chip status-${appointment.status.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`} /></TableCell>
+              <TableCell><Typography sx={{ fontWeight: 600 }}>{patientsById.get(appointment.patient_id) ? `${patientsById.get(appointment.patient_id)!.first_name} ${patientsById.get(appointment.patient_id)!.last_name}` : `Unknown patient (#${appointment.patient_id})`}</Typography></TableCell><TableCell>{appointment.doctor_id === null ? 'Unassigned' : doctorsById.get(appointment.doctor_id) ? `${doctorsById.get(appointment.doctor_id)!.first_name} ${doctorsById.get(appointment.doctor_id)!.last_name}` : `Unknown doctor (#${appointment.doctor_id})`}</TableCell><TableCell>{formatDate(appointment.appointment_date)}</TableCell><TableCell className="reason-cell">{appointment.reason || '—'}</TableCell><TableCell><AppointmentStatusChip status={appointment.status} /></TableCell>
             </TableRow>)}</TableBody></Table></TableContainer>}
     </Paper>
   </Stack>

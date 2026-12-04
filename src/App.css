@@ -90,6 +90,47 @@
 .appointment-status.status-completed, .appointment-status.status-confirmed { color: #167b5e; background: #e7f6ef; }
 .appointment-status.status-pending { color: #9b7024; background: #fff4dd; }
 .appointment-status.status-cancelled, .appointment-status.status-canceled { color: #b24a4a; background: #fff0ef; }
+.appointments-calendar-panel { overflow: hidden; border: 1px solid #e9eef2; border-radius: 13px !important; background: #fff; }
+.calendar-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; padding: 20px 23px; }
+.calendar-toolbar .MuiButton-outlined { border-color: #dbe4ea; color: #456174; border-radius: 8px; text-transform: none; }
+.calendar-nav-button { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; color: #456174; }
+.calendar-nav-button:hover { background: #edf6f5; color: #087f7d; }
+.calendar-filters { flex-wrap: wrap; }
+.calendar-filter { min-width: 155px; }
+.calendar-load-progress { margin: 0 20px 14px; }
+.calendar-weekdays, .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.calendar-weekdays { padding: 0 18px; border-bottom: 1px solid #edf1f4; }
+.calendar-weekdays .MuiTypography-root { padding: 9px 7px; color: #81909d; font-size: 11px; font-weight: 700; text-align: center; text-transform: uppercase; }
+.calendar-grid { padding: 0 18px 18px; }
+.calendar-day-empty, .calendar-day { min-width: 0; min-height: 76px; margin: 3px; border: 1px solid #edf1f4 !important; border-radius: 9px !important; }
+.calendar-day { display: flex !important; align-items: flex-start !important; flex-direction: column !important; justify-content: flex-start !important; gap: 7px; padding: 9px !important; color: #425c6f !important; text-align: left !important; }
+.calendar-day:hover { border-color: #9ed1cc !important; background: #f5fbfa !important; }
+.calendar-day.selected { border-color: #0b9186 !important; background: #e9f7f5 !important; box-shadow: inset 0 0 0 1px #0b9186; }
+.calendar-day.today .calendar-day-number { color: #087f7d; font-weight: 800; }
+.calendar-day.selected .calendar-day-number { color: #066d6b; font-weight: 800; }
+.calendar-day-number { font-size: 13px; }
+.calendar-day-count { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; overflow: hidden; color: #607786; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.calendar-indicator { flex: 0 0 auto; width: 7px; height: 7px; border-radius: 50%; background: #0b9186; }
+.calendar-agenda { padding: 20px 23px 24px; border-top: 1px solid #edf1f4; }
+.calendar-agenda-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 17px; }
+.calendar-agenda-heading .MuiTypography-body2 { margin-top: 3px; }
+.calendar-agenda-item { display: grid; grid-template-columns: 86px minmax(0, 1fr) auto auto; align-items: center; gap: 16px; padding: 15px 17px; border: 1px solid #e9eef2; border-radius: 11px !important; }
+.calendar-agenda-time { color: #087f7d; font-size: 13px; font-weight: 750; white-space: nowrap; }
+.calendar-agenda-details { display: grid; gap: 3px; min-width: 0; }
+.calendar-agenda-details .MuiTypography-root { overflow-wrap: anywhere; }
+.calendar-agenda-actions { display: flex; white-space: nowrap; }
+.calendar-empty { min-height: 135px; }
+.doctor-schedule-panel { overflow: hidden; padding-bottom: 8px; border: 1px solid #e9eef2; border-radius: 13px !important; background: #fff; }
+.doctor-schedule-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding: 21px 23px; }
+.doctor-schedule-toolbar .MuiButton-outlined { border-color: #dbe4ea; color: #456174; text-transform: none; }
+.doctor-schedule-groups { padding: 0 20px 16px; }
+.doctor-schedule-accordion { border: 1px solid #e9eef2 !important; border-radius: 10px !important; box-shadow: none !important; }
+.doctor-schedule-accordion::before { display: none; }
+.doctor-schedule-accordion .MuiAccordionSummary-root { min-height: 52px; }
+.doctor-schedule-accordion .MuiAccordionSummary-content { align-items: center; gap: 12px; }
+.doctor-schedule-count { margin-left: auto; color: #738391; font-size: 11px; }
+.doctor-schedule-accordion .MuiAccordionDetails-root { padding: 0 16px 16px; }
+.schedule-partial-note { display: block; padding: 0 23px 14px; }
 
 @media (max-width: 1050px) {
   .page-content { padding: 27px 24px 40px !important; }
@@ -124,6 +165,25 @@
   .patients-panel table { min-width: 1040px; }
   .appointments-management-panel .MuiTableContainer-root { overflow-x: auto; }
   .appointments-management-panel table { min-width: 1040px; }
+  .calendar-toolbar { align-items: flex-start; flex-direction: column; padding: 18px 16px; }
+  .calendar-filters { width: 100%; }
+  .calendar-filter { flex: 1; min-width: 120px; }
+  .calendar-weekdays { padding: 0 7px; }
+  .calendar-weekdays .MuiTypography-root { padding-inline: 2px; font-size: 9px; }
+  .calendar-grid { padding: 0 7px 12px; }
+  .calendar-day-empty, .calendar-day { min-height: 58px; margin: 2px; }
+  .calendar-day { gap: 4px; padding: 6px 4px !important; }
+  .calendar-day-count { font-size: 9px; }
+  .calendar-agenda { padding: 17px 14px 19px; }
+  .calendar-agenda-item { grid-template-columns: 1fr auto; gap: 8px 10px; padding: 12px; }
+  .calendar-agenda-time { grid-column: 1; }
+  .calendar-agenda-details { grid-column: 1 / -1; grid-row: 2; }
+  .calendar-agenda-item > .appointment-status { grid-column: 2; grid-row: 1; }
+  .calendar-agenda-actions { grid-column: 2; grid-row: 3; justify-content: flex-end; }
+  .doctor-schedule-toolbar { align-items: flex-start; flex-direction: column; padding: 18px 15px; }
+  .doctor-schedule-toolbar > .MuiStack-root { width: 100%; flex-wrap: wrap; }
+  .doctor-schedule-groups { padding-inline: 10px; }
+  .schedule-partial-note { padding-inline: 15px; }
   .appointments-panel .MuiTableCell-head, .appointments-panel .MuiTableCell-body { padding: 12px 13px; }
   .mobile-drawer .MuiDrawer-paper { border: 0; }
 }
